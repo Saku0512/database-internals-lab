@@ -22,7 +22,7 @@ uname -r
 
 ```bash
 sudo apt update
-sudo apt install -y xxd binutils curl gnupg jq
+sudo apt install -y xxd binutils curl gnupg jq coreutils
 ```
 
 インストールを確認します。
@@ -33,7 +33,24 @@ objdump --version
 curl --version
 gpg --version
 jq --version
+sha256sum --version
 ```
+
+### SHA-256 チェックサムの作成と検証
+
+成果物のチェックサムファイルを作成します。
+
+```bash
+sha256sum path/to/file > checksums.sha256
+```
+
+記録したチェックサムとファイルが一致するか検証します。
+
+```bash
+sha256sum --check checksums.sha256
+```
+
+検証に成功すると、ファイル名の後に `OK` と表示されます。チェックサムを作成したときと同じディレクトリおよび相対ファイルパスで検証してください。
 
 ## 2. MySQL
 
@@ -138,6 +155,7 @@ mongod --version
 redis-server --version
 xxd -v
 jq --version
+sha256sum --version
 ```
 
 常駐サービスの状態をまとめて確認します。

@@ -360,6 +360,26 @@ Repeat these operations for each acquired file.
 
 The absence of a recognizable string does not imply that the corresponding data is missing. Compression, encoding, and internal storage structures may affect its physical representation.
 
+## Dump Checksums
+
+Generate a sorted SHA-256 checksum list for all binary dump files:
+
+```bash
+find mysql/dumps sqlite/dumps mongodb/dumps redis/dumps \
+    -type f -print0 \
+    | sort -z \
+    | xargs -0 sha256sum \
+    > CHECKSUMS.sha256
+```
+
+Verify every dump file against the recorded checksums:
+
+```bash
+sha256sum --check CHECKSUMS.sha256
+```
+
+Regenerate [CHECKSUMS.sha256](CHECKSUMS.sha256) whenever a dump file is added or updated.
+
 ## References
 
 - [MySQL: FLUSH Statement](https://dev.mysql.com/doc/refman/8.4/en/flush.html)

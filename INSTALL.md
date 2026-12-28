@@ -22,7 +22,7 @@ Update the package index and install the tools required for binary analysis, JSO
 
 ```bash
 sudo apt update
-sudo apt install -y xxd binutils curl gnupg jq
+sudo apt install -y xxd binutils curl gnupg jq coreutils
 ```
 
 Verify the installation:
@@ -33,7 +33,24 @@ objdump --version
 curl --version
 gpg --version
 jq --version
+sha256sum --version
 ```
+
+### Generate and Verify SHA-256 Checksums
+
+Generate a checksum file for an artifact:
+
+```bash
+sha256sum path/to/file > checksums.sha256
+```
+
+Verify the file against the recorded checksum:
+
+```bash
+sha256sum --check checksums.sha256
+```
+
+A successful verification prints the file name followed by `OK`. Run the verification from the same directory and with the same relative file path used to generate the checksum.
 
 ## 2. MySQL
 
@@ -138,6 +155,7 @@ mongod --version
 redis-server --version
 xxd -v
 jq --version
+sha256sum --version
 ```
 
 Check the status of all background services:

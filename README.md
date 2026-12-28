@@ -8,3 +8,5 @@ Ubuntu installation and verification instructions:
 
 - [English](INSTALL.md)
 - [日本語](INSTALL.ja.md)
+
+SHA-256 checksums for the generated binary dumps are recorded in [CHECKSUMS.sha256](CHECKSUMS.sha256).

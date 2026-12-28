@@ -360,6 +360,26 @@ sha256sum mysql/samples/users.ibd
 
 目的の文字列が確認できないことは、そのデータが保存されていないことを意味しない。圧縮、エンコーディング、および内部的なデータ構造によって物理的な表現は異なる場合がある。
 
+## ダンプファイルのチェックサム
+
+すべてのバイナリダンプファイルを対象に、ファイルパスでソートした SHA-256 チェックサム一覧を作成する。
+
+```bash
+find mysql/dumps sqlite/dumps mongodb/dumps redis/dumps \
+    -type f -print0 \
+    | sort -z \
+    | xargs -0 sha256sum \
+    > CHECKSUMS.sha256
+```
+
+記録されたチェックサムとすべてのダンプファイルが一致することを確認する。
+
+```bash
+sha256sum --check CHECKSUMS.sha256
+```
+
+ダンプファイルを追加または更新した場合は、[CHECKSUMS.sha256](CHECKSUMS.sha256) を再生成すること。
+
 ## 参考資料
 
 - [MySQL: FLUSH Statement](https://dev.mysql.com/doc/refman/8.4/en/flush.html)

@@ -18,11 +18,11 @@ uname -r
 
 ## 1. Basic Tools
 
-Update the package index and install the tools required for binary analysis and repository setup:
+Update the package index and install the tools required for binary analysis, JSON processing, and repository setup:
 
 ```bash
 sudo apt update
-sudo apt install -y xxd binutils curl gnupg
+sudo apt install -y xxd binutils curl gnupg jq
 ```
 
 Verify the installation:
@@ -32,6 +32,7 @@ xxd -v
 objdump --version
 curl --version
 gpg --version
+jq --version
 ```
 
 ## 2. MySQL
@@ -136,6 +137,7 @@ sqlite3 --version
 mongod --version
 redis-server --version
 xxd -v
+jq --version
 ```
 
 Check the status of all background services:

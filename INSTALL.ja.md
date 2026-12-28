@@ -18,11 +18,11 @@ uname -r
 
 ## 1. 基本ツール
 
-パッケージ一覧を更新し、バイナリ解析やリポジトリ登録に使用するツールをインストールします。
+パッケージ一覧を更新し、バイナリ解析、JSON の処理、リポジトリ登録に使用するツールをインストールします。
 
 ```bash
 sudo apt update
-sudo apt install -y xxd binutils curl gnupg
+sudo apt install -y xxd binutils curl gnupg jq
 ```
 
 インストールを確認します。
@@ -32,6 +32,7 @@ xxd -v
 objdump --version
 curl --version
 gpg --version
+jq --version
 ```
 
 ## 2. MySQL
@@ -136,6 +137,7 @@ sqlite3 --version
 mongod --version
 redis-server --version
 xxd -v
+jq --version
 ```
 
 常駐サービスの状態をまとめて確認します。
